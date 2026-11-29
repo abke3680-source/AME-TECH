@@ -89,11 +89,7 @@ body {
 }
 
 .circuit-hero {
-  background-image:
-    linear-gradient(180deg, rgba(5, 13, 31, 0.55) 0%, rgba(5, 13, 31, 0.35) 40%, #050d1f 100%),
-    url('/images/circuit-background.jpg');
-  background-size: cover;
-  background-position: center;
+  background-image: linear-gradient(180deg, rgba(5, 13, 31, 0.82) 0%, rgba(5, 13, 31, 0.68) 45%, #050d1f 100%);
 }
 
 .text-gradient {
