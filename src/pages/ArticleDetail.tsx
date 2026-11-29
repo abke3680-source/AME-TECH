@@ -5,6 +5,7 @@ import SEO from '../components/SEO'
 import { getArticle, formatDateFr } from '../lib/api'
 import type { Article } from '../lib/types'
 import { useSettings } from '../lib/settings'
+import { SITE_URL } from '../lib/site'
 
 export default function ArticleDetail() {
   const { slug } = useParams<{ slug: string }>()
@@ -21,7 +22,7 @@ export default function ArticleDetail() {
   }
   if (article === null) return <Navigate to="/blog" replace />
 
-  const url = `https://ametech25.github.io/#/blog/${article.slug}`
+  const url = `${SITE_URL}/#/blog/${article.slug}`
   const paragraphs = article.content.split(/\n{2,}|\r\n{2,}/).filter((p) => p.trim().length > 0)
   const shareLinks = [
     { href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, Icon: Linkedin, label: 'LinkedIn' },

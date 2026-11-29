@@ -9,7 +9,7 @@ const SETTING_FIELDS: { key: string; label: string; placeholder: string; type?: 
   { key: 'location', label: 'Localisation officielle', placeholder: 'Abidjan, Côte d’Ivoire' },
   { key: 'contact_email', label: 'E-mail officiel', placeholder: 'contact@…', type: 'email' },
   { key: 'whatsapp_number', label: 'WhatsApp officiel', placeholder: '+225 00 00 00 00' },
-  { key: 'github_url', label: 'GitHub / site', placeholder: 'https://ametech25.github.io', type: 'url' },
+  { key: 'github_url', label: 'GitHub / site', placeholder: 'https://abke3680-source.github.io/AME-TECH', type: 'url' },
   { key: 'github_repo', label: 'Dépôt GitHub du code source', placeholder: 'https://github.com/…', type: 'url' },
   { key: 'linkedin_url', label: 'LinkedIn', placeholder: 'https://linkedin.com/company/…', type: 'url' },
   { key: 'facebook_url', label: 'Facebook', placeholder: 'https://facebook.com/…', type: 'url' },

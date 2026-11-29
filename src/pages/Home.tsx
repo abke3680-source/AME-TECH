@@ -89,7 +89,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.65, delay: 0.12 }}
-                src="images/ame-tech-logo.png"
+                src={`${import.meta.env.BASE_URL}images/ame-tech-logo.png`}
                 alt="Logo AME TECH — Designing the Future of Technology"
                 className="relative w-56 sm:w-72 lg:w-80 rounded-2xl border border-cyan-glow/25 shadow-glow object-cover"
               />
@@ -328,7 +328,7 @@ export default function Home() {
 
       {/* ============ APPEL À PARTENARIAT ============ */}
       <section className="relative py-16 lg:py-24 overflow-hidden">
-        <img src="images/ame-tech-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-25 scale-105 animate-pulse-slow" />
+        <img src={`${import.meta.env.BASE_URL}images/ame-tech-banner.jpg`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-25 scale-105 animate-pulse-slow" />
         <div className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/70 to-night-950/30" />
         <div className="relative mx-auto max-w-7xl px-4 lg:px-6">
           <div className="max-w-2xl">
