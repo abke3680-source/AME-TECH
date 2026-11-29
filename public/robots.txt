@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ametech25.github.io/sitemap.xml
