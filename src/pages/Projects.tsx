@@ -4,6 +4,7 @@ import { X, ArrowRight, Target, Flag, ExternalLink, FolderKanban } from 'lucide-
 import SEO from '../components/SEO'
 import { getProjects } from '../lib/api'
 import type { Project } from '../lib/types'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 
 function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
   useEffect(() => {
@@ -75,9 +76,10 @@ export default function Projects() {
       </section>
 
       <section className="py-14">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6 grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <StaggerGroup className="mx-auto max-w-7xl px-4 lg:px-6 grid md:grid-cols-2 xl:grid-cols-3 gap-5" stagger={0.09}>
           {projects.map((p) => (
-            <article key={p.id} className="card card-hover p-6 flex flex-col">
+            <StaggerItem key={p.id} className="h-full">
+            <article className="card card-hover p-6 flex flex-col h-full">
               <div className="flex items-center justify-between gap-2">
                 <span className="chip">{p.domain}</span>
                 {p.featured && <span className="badge !border-amber-400/30 !text-amber-300 !bg-amber-400/5">À la une</span>}
@@ -87,8 +89,9 @@ export default function Projects() {
               <div className="mt-3 flex flex-wrap gap-1.5">{p.technologies.slice(0, 5).map((t) => <span key={t} className="chip">{t}</span>)}</div>
               <button onClick={() => setSelected(p)} className="btn-ghost !py-2.5 text-xs mt-4">Voir le détail <ArrowRight size={13} /></button>
             </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </section>
 
       <ProjectModal project={selected} onClose={() => setSelected(null)} />

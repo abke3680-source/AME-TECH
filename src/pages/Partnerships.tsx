@@ -4,6 +4,7 @@ import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import { Honeypot, FormStatus } from '../components/ServiceIcon'
 import { submitPartnership } from '../lib/api'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 
 const COLLAB = [
   { icon: Building2, title: 'Entreprises', desc: 'Audits, développement, astreinte réseau, formation des équipes et incubation de projets internes.', points: ['Audits & conformité', 'Développement sur mesure', 'Formation intra-entreprise'] },
@@ -44,9 +45,10 @@ export default function Partnerships() {
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
           <SectionHeading kicker="Modalités" title="Comment collaborer avec nous ?" />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" stagger={0.08}>
             {COLLAB.map(({ icon: Icon, title, desc, points }) => (
-              <article key={title} className="card card-hover p-6">
+              <StaggerItem key={title} className="h-full">
+              <article className="card card-hover p-6 h-full">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-glow/20 bg-cyan-glow/5 text-cyan-glow"><Icon size={24} /></span>
                 <h2 className="mt-4 font-display font-semibold text-lg text-white">{title}</h2>
                 <p className="mt-2 text-sm text-slate-400 leading-relaxed">{desc}</p>
@@ -54,12 +56,15 @@ export default function Partnerships() {
                   {points.map((p) => <li key={p} className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rotate-45 bg-cyan-glow/70" />{p}</li>)}
                 </ul>
               </article>
+              </StaggerItem>
             ))}
-            <div className="card p-6 flex flex-col items-start justify-center">
+            <StaggerItem className="h-full">
+            <div className="card p-6 flex flex-col items-start justify-center h-full">
               <h2 className="font-display font-semibold text-lg text-white">Autre type d’organisation ?</h2>
               <p className="mt-2 text-sm text-slate-400">Collectivités, bailleurs, médias, consortiums : proposons un cadre de collaboration sur mesure.</p>
             </div>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </section>
 

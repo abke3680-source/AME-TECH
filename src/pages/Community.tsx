@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading'
 import { Honeypot, FormStatus } from '../components/ServiceIcon'
 import { getEvents, submitMembership, formatDateFr } from '../lib/api'
 import type { CommunityEvent } from '../lib/types'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 
 const ACTIVITIES = [
   { icon: GraduationCap, name: 'Formations & bootcamps', desc: 'Parcours pratiques du niveau débutant au professionnel, à Abidjan et en ligne.' },
@@ -52,15 +53,17 @@ export default function Community() {
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
           <SectionHeading kicker="Nos activités" title="Ce que nous faisons ensemble" />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" stagger={0.08}>
             {ACTIVITIES.map(({ icon: Icon, name, desc }) => (
-              <div key={name} className="card card-hover p-6">
+              <StaggerItem key={name} className="h-full">
+              <div className="card card-hover p-6 h-full">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-glow/20 bg-cyan-glow/5 text-cyan-glow"><Icon size={24} /></span>
                 <h2 className="mt-4 font-display font-semibold text-white">{name}</h2>
                 <p className="mt-2 text-sm text-slate-400 leading-relaxed">{desc}</p>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 

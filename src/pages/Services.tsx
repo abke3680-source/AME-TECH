@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading'
 import { ServiceIcon, Honeypot, FormStatus } from '../components/ServiceIcon'
 import { getServices, submitQuote } from '../lib/api'
 import type { Service } from '../lib/types'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 
 export function QuoteModal({ service, onClose }: { service: Service | null; onClose: () => void }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: '', website: '' })
@@ -113,9 +114,10 @@ export default function Services() {
             ))}
           </div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <StaggerGroup className="grid md:grid-cols-2 xl:grid-cols-3 gap-5" stagger={0.06}>
             {filtered.map((s) => (
-              <article key={s.id} className="card card-hover p-6 flex flex-col">
+              <StaggerItem key={s.id} className="h-full">
+              <article className="card card-hover p-6 flex flex-col h-full">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-glow/20 bg-cyan-glow/5 text-cyan-glow"><ServiceIcon name={s.icon} size={24} /></span>
                   <span className="chip">{s.category}</span>
@@ -141,8 +143,9 @@ export default function Services() {
 
                 <button onClick={() => setQuoteService(s)} className="btn-ghost !py-2.5 text-xs mt-4 w-full">Demander un devis</button>
               </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 

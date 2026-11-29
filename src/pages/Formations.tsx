@@ -5,6 +5,7 @@ import SEO from '../components/SEO'
 import { Honeypot, FormStatus } from '../components/ServiceIcon'
 import { getTrainings, submitTrainingRegistration } from '../lib/api'
 import type { Training } from '../lib/types'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 
 const FORMAT_LABEL: Record<string, { label: string; icon: typeof Building2 }> = {
   presentiel: { label: 'Présentiel', icon: Building2 },
@@ -105,12 +106,13 @@ export default function Formations() {
       </section>
 
       <section className="py-14">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6 grid lg:grid-cols-2 gap-5">
+        <StaggerGroup className="mx-auto max-w-7xl px-4 lg:px-6 grid lg:grid-cols-2 gap-5" stagger={0.08}>
           {trainings.map((t) => {
             const fmt = FORMAT_LABEL[t.format] ?? FORMAT_LABEL.hybride
             const FmtIcon = fmt.icon
             return (
-              <article key={t.id} className="card card-hover p-6 flex flex-col">
+              <StaggerItem key={t.id} className="h-full">
+              <article className="card card-hover p-6 flex flex-col h-full">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="badge">{t.domain}</span>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase text-slate-400"><FmtIcon size={13} /> {fmt.label}</span>
@@ -132,9 +134,10 @@ export default function Formations() {
                 <p className="mt-3 text-xs text-slate-500 flex items-center gap-1.5"><CalendarDays size={12} className="text-cyan-glow" />{t.schedule}</p>
                 <button onClick={() => setSelected(t)} className="btn-primary !py-2.5 text-xs mt-4">S’inscrire à cette formation</button>
               </article>
+              </StaggerItem>
             )
           })}
-        </div>
+        </StaggerGroup>
         <p className="mx-auto max-w-7xl px-4 lg:px-6 mt-8 text-xs text-slate-500">Conditions et prérequis détaillés : voir les <Link to="/conditions-formations" className="text-cyan-glow hover:underline">conditions d’inscription aux formations</Link>. Les modalités exactes (présentiel, en ligne ou hybride) sont confirmées selon les réalités logistiques de la session.</p>
       </section>
 

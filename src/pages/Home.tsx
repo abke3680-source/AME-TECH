@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight, ShieldCheck, BrainCircuit, Database, Network, CodeXml, CalendarDays, MapPin,
-  Sparkles, Handshake, ChevronRight, Clock, Users,
+  Sparkles, Handshake, ChevronRight, ChevronDown, Clock, Users, Zap,
 } from 'lucide-react'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
+import CircuitLines from '../components/motion/CircuitLines'
+import AnimatedNumber from '../components/motion/AnimatedNumber'
+import Typewriter from '../components/motion/Typewriter'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 import { getArticles, getProjects, getServices, getTrainings, getEvents, formatDateFr } from '../lib/api'
 import type { Article, Project, Training, CommunityEvent, Service } from '../lib/types'
 import { useSettings } from '../lib/settings'
@@ -35,6 +39,13 @@ export default function Home() {
     getServices().then(setServices)
   }, [])
 
+  const TERMINAL_LINES = [
+    'cibles détectées : entreprises · institutions · écoles',
+    'domaines couverts : cyber · IA · data · réseau · dev',
+    `approche : audit → action → mesure`,
+    `localisation : ${settings.location}`,
+  ]
+
   return (
     <>
       <SEO
@@ -46,65 +57,120 @@ export default function Home() {
       {/* ============ HERO ============ */}
       <section className="circuit-hero relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-circuit bg-[size:34px_34px] opacity-60 pointer-events-none" />
-        <div className="relative mx-auto max-w-7xl px-4 lg:px-6 pt-14 pb-20 lg:pt-20 lg:pb-28 grid lg:grid-cols-12 gap-10 items-center">
+        {/* Circuit SVG animé */}
+        <CircuitLines className="absolute right-[-120px] top-[-30px] h-[560px] w-[560px] opacity-70 pointer-events-none hidden md:block" />
+        <CircuitLines className="absolute left-[-140px] bottom-[-120px] h-[480px] w-[480px] opacity-40 pointer-events-none" />
+
+        <div className="relative mx-auto max-w-7xl px-4 lg:px-6 pt-14 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-              className="kicker"><Sparkles size={13} /> Côte d’Ivoire · Innovation · Talents</motion.p>
+            {/* Badge live */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="kicker"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                <motion.span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400" animate={{ scale: [1, 2.4], opacity: [0.8, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }} />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </span>
+              <Sparkles size={13} /> Côte d’Ivoire · Innovation · Talents
+            </motion.p>
 
-            <motion.img
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
-              src="images/ame-tech-logo.png" alt="Logo AME TECH — Designing the Future of Technology"
-              className="mt-6 w-56 sm:w-72 lg:w-80 rounded-2xl border border-cyan-glow/20 shadow-glow object-cover"
-            />
+            {/* Logo avec halo pulsant */}
+            <div className="relative inline-block mt-6">
+              <motion.div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-[2rem] bg-cyan-glow/20 blur-3xl"
+                animate={{ opacity: [0.35, 0.7, 0.35], scale: [0.96, 1.04, 0.96] }}
+                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <motion.img
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.65, delay: 0.12 }}
+                src="images/ame-tech-logo.png"
+                alt="Logo AME TECH — Designing the Future of Technology"
+                className="relative w-56 sm:w-72 lg:w-80 rounded-2xl border border-cyan-glow/25 shadow-glow object-cover"
+              />
+            </div>
 
-            <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.22 }}
-              className="mt-6 font-display font-bold text-4xl sm:text-5xl xl:text-6xl leading-[1.05] text-white tracking-tight">
-              Designing the <span className="text-gradient">Future of Technology</span>
-            </motion.h1>
+            <h1 className="mt-6 font-display font-bold text-4xl sm:text-5xl xl:text-6xl leading-[1.05] text-white tracking-tight">
+              <motion.span className="block" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.22 }}>
+                Designing the
+              </motion.span>
+              <motion.span
+                className="block text-gradient"
+                initial={{ opacity: 0, y: 24, backgroundPosition: '0% 50%' }}
+                animate={{ opacity: 1, y: 0, backgroundPosition: '100% 50%' }}
+                transition={{ duration: 0.8, delay: 0.32 }}
+              >
+                Future of Technology
+              </motion.span>
+            </h1>
 
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.32 }}
-              className="mt-5 text-lg text-slate-300 max-w-2xl leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="mt-5 text-lg text-slate-300 max-w-2xl leading-relaxed"
+            >
               AME TECH accompagne entreprises, institutions et talents : <span className="text-white font-semibold">cybersécurité</span>, <span className="text-white font-semibold">intelligence artificielle</span>, <span className="text-white font-semibold">Big Data</span>, <span className="text-white font-semibold">réseaux</span> et <span className="text-white font-semibold">développement</span> — avec des services, des formations et une communauté tech en Côte d’Ivoire.
             </motion.p>
 
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.42 }}
-              className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.5 }}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
               <Link to="/services" className="btn-primary">Découvrir nos services <ArrowRight size={17} /></Link>
               <Link to="/communaute" className="btn-ghost">Rejoindre AME TECH</Link>
             </motion.div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-400">
-              <span><strong className="text-white text-base font-display">5</strong> domaines d’expertise</span>
+            {/* Compteurs animés */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.62, duration: 0.6 }}
+              className="mt-10 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-400"
+            >
+              <span><AnimatedNumber value={5} className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">domaines</span></span>
               <span className="hidden sm:inline text-slate-700">|</span>
-              <span><strong className="text-white text-base font-display">{services.length || 14}+</strong> services</span>
+              <span><AnimatedNumber value={services.length || 14} suffix="+" className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">services</span></span>
               <span className="hidden sm:inline text-slate-700">|</span>
-              <span><strong className="text-white text-base font-display">{trainings.length || 6}</strong> formations</span>
-            </div>
+              <span><AnimatedNumber value={trainings.length || 6} className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">formations</span></span>
+              <span className="hidden sm:inline text-slate-700">|</span>
+              <span><AnimatedNumber value={100} suffix="%" className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">responsive</span></span>
+            </motion.div>
           </div>
 
-          {/* Panneau visuel "diagnostic" */}
-          <div className="lg:col-span-5 hidden lg:block">
-            <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.3 }}
-              className="relative card p-6 animate-float-y">
+          {/* Panneau terminal animé */}
+          <div className="lg:col-span-5 hidden lg:block relative">
+            <motion.div
+              initial={{ opacity: 0, x: 48, rotate: 1.5 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative card p-6 overflow-hidden animate-float-y"
+            >
+              {/* Ligne de scan */}
+              <div aria-hidden="true" className="pointer-events-none absolute left-0 right-0 h-16 animate-scan bg-gradient-to-b from-transparent via-cyan-glow/15 to-transparent" />
+
               <div className="flex items-center justify-between border-b border-white/5 pb-3">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-glow">ame-tech · core.scan</p>
-                <div className="flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" /></div>
+                <div className="flex gap-1.5">
+                  <motion.span className="h-2.5 w-2.5 rounded-full bg-red-400/70" animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+                </div>
               </div>
-              <div className="mt-4 space-y-3 font-mono text-[12px]">
-                {[
-                  { k: 'Cibles détectées', v: 'entreprises · institutions · écoles', ok: true },
-                  { k: 'Domaines couverts', v: 'cyber · IA · data · réseau · dev', ok: true },
-                  { k: 'Approche', v: 'audit → action → mesure', ok: true },
-                  { k: 'Localisation', v: settings.location, ok: true },
-                ].map((row, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <span className="text-emerald-400 mt-0.5">▸</span>
-                    <p><span className="text-slate-500">{row.k}:</span> <span className="text-slate-200">{row.v}</span></p>
-                  </div>
-                ))}
+
+              <div className="mt-4 font-mono text-[12px] min-h-[7.5rem]">
+                <Typewriter lines={TERMINAL_LINES} />
               </div>
+
               <div className="mt-5 rounded-xl border border-cyan-glow/15 bg-cyan-glow/5 p-4">
-                <p className="text-[11px] uppercase tracking-widest text-cyan-glow font-semibold mb-2">Prochains événements</p>
+                <p className="text-[11px] uppercase tracking-widest text-cyan-glow font-semibold mb-2 inline-flex items-center gap-1.5"><Zap size={12} /> Prochains événements</p>
                 {events.length === 0 ? (
                   <p className="text-xs text-slate-400">Événements annoncés prochainement — restez connectés.</p>
                 ) : (
@@ -119,12 +185,31 @@ export default function Home() {
                   ))
                 )}
               </div>
-              <div className="absolute -right-3 top-8 h-16 w-16 rounded-2xl border border-cyan-glow/30 bg-night-800 flex flex-col items-center justify-center shadow-glow-sm">
+
+              {/* Badge flottant */}
+              <motion.div
+                className="absolute -right-3 top-8 h-16 w-16 rounded-2xl border border-cyan-glow/30 bg-night-800/90 backdrop-blur flex flex-col items-center justify-center shadow-glow-sm"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+              >
                 <span className="font-display font-bold text-cyan-glow text-xl leading-none">AME</span>
                 <span className="font-mono text-[9px] text-slate-400 tracking-widest">TECH</span>
-              </div>
+              </motion.div>
             </motion.div>
           </div>
+        </div>
+
+        {/* Indicateur de scroll */}
+        <div className="relative flex justify-center pb-4">
+          <motion.div
+            aria-hidden="true"
+            animate={{ y: [0, 9, 0], opacity: [0.9, 0.4, 0.9] }}
+            transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex flex-col items-center text-slate-500"
+          >
+            <span className="text-[9px] font-mono uppercase tracking-[0.3em]">Scroll</span>
+            <ChevronDown size={18} className="mt-1 text-cyan-glow" />
+          </motion.div>
         </div>
 
         {/* Bandeau mots-clés défilant */}
@@ -149,16 +234,18 @@ export default function Home() {
             title="Cinq domaines, une seule ambition : votre réussite numérique"
             sub="Chaque expertise dispose de pages dédiées, de prestations concrètes et d’un accompagnement de bout en bout."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" stagger={0.09}>
             {DOMAIN_ICONS.map(({ to, icon: Icon, name, desc, color }) => (
-              <Link key={to} to={to} className="card card-hover p-5 flex flex-col group">
-                <span className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${color}`}><Icon size={24} /></span>
-                <h3 className="mt-4 font-display font-semibold text-white leading-snug group-hover:text-cyan-glow transition">{name}</h3>
-                <p className="mt-2 text-xs text-slate-400 leading-relaxed flex-1">{desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-glow">Explorer <ChevronRight size={13} className="group-hover:translate-x-1 transition" /></span>
-              </Link>
+              <StaggerItem key={to} className="h-full">
+                <Link to={to} className="card card-hover p-5 flex flex-col h-full group">
+                  <motion.span whileHover={{ rotate: -6, scale: 1.12 }} transition={{ type: 'spring', stiffness: 300, damping: 16 }} className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${color}`}><Icon size={24} /></motion.span>
+                  <h3 className="mt-4 font-display font-semibold text-white leading-snug group-hover:text-cyan-glow transition">{name}</h3>
+                  <p className="mt-2 text-xs text-slate-400 leading-relaxed flex-1">{desc}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-glow">Explorer <ChevronRight size={13} className="group-hover:translate-x-1.5 transition-transform" /></span>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -170,16 +257,18 @@ export default function Home() {
               <SectionHeading align="left" kicker="Réalisations" title="Projets & savoir-faire" sub="Des constructions réelles, documentées et mesurables." />
               <Link to="/projets" className="btn-ghost !px-5 !py-2.5 text-xs mb-10">Tous les projets <ArrowRight size={14} /></Link>
             </div>
-            <div className="grid md:grid-cols-3 gap-5">
+            <StaggerGroup className="grid md:grid-cols-3 gap-5" stagger={0.11}>
               {projects.map((p) => (
-                <article key={p.id} className="card card-hover p-5 flex flex-col">
-                  <span className="chip self-start">{p.domain}</span>
-                  <h3 className="mt-3 font-display font-semibold text-lg text-white leading-snug">{p.title}</h3>
-                  <p className="mt-2 text-sm text-slate-400 flex-1">{p.summary}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">{p.technologies.slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}</div>
-                </article>
+                <StaggerItem key={p.id} className="h-full">
+                  <article className="card card-hover p-5 flex flex-col h-full group">
+                    <span className="chip self-start">{p.domain}</span>
+                    <h3 className="mt-3 font-display font-semibold text-lg text-white leading-snug group-hover:text-cyan-glow transition">{p.title}</h3>
+                    <p className="mt-2 text-sm text-slate-400 flex-1">{p.summary}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">{p.technologies.slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}</div>
+                  </article>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
       )}
@@ -191,22 +280,24 @@ export default function Home() {
             <SectionHeading align="left" kicker="Académie AME TECH" title="Formations qui font monter en compétence" sub="Présentiel à Abidjan, en ligne ou hybride — pour débutants, intermédiaires et avancés." />
             <Link to="/formations" className="btn-ghost !px-5 !py-2.5 text-xs mb-10">Tout le catalogue <ArrowRight size={14} /></Link>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" stagger={0.08}>
             {trainings.map((t) => (
-              <article key={t.id} className="card card-hover p-5 flex flex-col">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="badge">{t.domain}</span>
-                  <span className="text-[10px] font-mono uppercase text-slate-500">{t.format === 'presentiel' ? 'Présentiel' : t.format === 'en_ligne' ? 'En ligne' : 'Hybride'}</span>
-                </div>
-                <h3 className="mt-3 font-display font-semibold text-white leading-snug">{t.title}</h3>
-                <div className="mt-3 flex items-center gap-4 text-[11px] text-slate-500 font-mono">
-                  <span className="inline-flex items-center gap-1"><Clock size={12} />{t.duration}</span>
-                  <span className="inline-flex items-center gap-1"><Users size={12} />{t.capacity} places</span>
-                </div>
-                <Link to="/formations" className="mt-4 text-[11px] font-bold uppercase tracking-wider text-cyan-glow inline-flex items-center gap-1 hover:gap-2 transition-all">S’inscrire <ArrowRight size={12} /></Link>
-              </article>
+              <StaggerItem key={t.id} className="h-full">
+                <article className="card card-hover p-5 flex flex-col h-full">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="badge">{t.domain}</span>
+                    <span className="text-[10px] font-mono uppercase text-slate-500">{t.format === 'presentiel' ? 'Présentiel' : t.format === 'en_ligne' ? 'En ligne' : 'Hybride'}</span>
+                  </div>
+                  <h3 className="mt-3 font-display font-semibold text-white leading-snug">{t.title}</h3>
+                  <div className="mt-3 flex items-center gap-4 text-[11px] text-slate-500 font-mono">
+                    <span className="inline-flex items-center gap-1"><Clock size={12} />{t.duration}</span>
+                    <span className="inline-flex items-center gap-1"><Users size={12} />{t.capacity} places</span>
+                  </div>
+                  <Link to="/formations" className="mt-4 text-[11px] font-bold uppercase tracking-wider text-cyan-glow inline-flex items-center gap-1 hover:gap-2 transition-all">S’inscrire <ArrowRight size={12} /></Link>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
@@ -217,25 +308,27 @@ export default function Home() {
             <SectionHeading align="left" kicker="Blog & veille" title="Les dernières actualités AME TECH" sub="Cybersécurité, IA, data : des analyses concrètes pour décideurs et praticiens." />
             <Link to="/blog" className="btn-ghost !px-5 !py-2.5 text-xs mb-10">Tous les articles <ArrowRight size={14} /></Link>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
+          <StaggerGroup className="grid md:grid-cols-3 gap-5" stagger={0.11}>
             {articles.map((a) => (
-              <Link key={a.id} to={`/blog/${a.slug}`} className="card card-hover p-6 flex flex-col group">
-                <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                  <span className="text-cyan-glow">{a.category?.name ?? 'Actualités'}</span>
-                  <span>{formatDateFr(a.published_at)}</span>
-                </div>
-                <h3 className="mt-3 font-display font-semibold text-lg text-white leading-snug group-hover:text-cyan-glow transition">{a.title}</h3>
-                <p className="mt-2 text-sm text-slate-400 flex-1 leading-relaxed">{a.excerpt}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 group-hover:text-cyan-glow transition">Lire l’article · {a.reading_time} min</span>
-              </Link>
+              <StaggerItem key={a.id} className="h-full">
+                <Link to={`/blog/${a.slug}`} className="card card-hover p-6 flex flex-col h-full group">
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                    <span className="text-cyan-glow">{a.category?.name ?? 'Actualités'}</span>
+                    <span>{formatDateFr(a.published_at)}</span>
+                  </div>
+                  <h3 className="mt-3 font-display font-semibold text-lg text-white leading-snug group-hover:text-cyan-glow transition">{a.title}</h3>
+                  <p className="mt-2 text-sm text-slate-400 flex-1 leading-relaxed">{a.excerpt}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 group-hover:text-cyan-glow transition">Lire l’article · {a.reading_time} min</span>
+                </Link>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* ============ APPEL À PARTENARIAT ============ */}
       <section className="relative py-16 lg:py-24 overflow-hidden">
-        <img src="images/ame-tech-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-25" />
+        <img src="images/ame-tech-banner.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-25 scale-105 animate-pulse-slow" />
         <div className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/70 to-night-950/30" />
         <div className="relative mx-auto max-w-7xl px-4 lg:px-6">
           <div className="max-w-2xl">

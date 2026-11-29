@@ -4,6 +4,7 @@ import { Newspaper, Clock } from 'lucide-react'
 import SEO from '../components/SEO'
 import { getArticles, formatDateFr } from '../lib/api'
 import type { Article } from '../lib/types'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 
 export default function Blog() {
   const [articles, setArticles] = useState<Article[]>([])
@@ -61,9 +62,10 @@ export default function Blog() {
                   <p className="mt-6 text-xs font-mono text-slate-500">Par {featured.author_name}</p>
                 </Link>
               )}
-              <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+              <StaggerGroup className="grid md:grid-cols-2 xl:grid-cols-3 gap-5" stagger={0.08}>
                 {rest.map((a) => (
-                  <Link key={a.id} to={`/blog/${a.slug}`} className="card card-hover p-6 flex flex-col group">
+                  <StaggerItem key={a.id} className="h-full">
+                  <Link to={`/blog/${a.slug}`} className="card card-hover p-6 flex flex-col h-full group">
                     <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono uppercase tracking-widest text-slate-500">
                       <span className="text-cyan-glow">{a.category?.name ?? 'Actualités'}</span>
                       <span>{formatDateFr(a.published_at)}</span>
@@ -72,8 +74,9 @@ export default function Blog() {
                     <p className="mt-2 text-sm text-slate-400 flex-1 leading-relaxed">{a.excerpt}</p>
                     <p className="mt-4 text-[11px] font-mono text-slate-500">{a.author_name} · {a.reading_time} min</p>
                   </Link>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerGroup>
             </>
           )}
         </div>

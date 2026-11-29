@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Target, Eye, Gem, Rocket, UsersRound, History, Building2, Lightbulb, BadgeCheck } from 'lucide-react'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
+import { StaggerGroup, StaggerItem } from '../components/motion/Reveal'
 
 const VALUES = [
   { icon: BadgeCheck, name: 'Excellence', desc: 'Des livrables soignés, testés et mesurables — nous refusons le travail approximatif.' },
@@ -75,15 +76,17 @@ export default function About() {
       <section className="py-16 border-t border-white/5">
         <div className="mx-auto max-w-7xl px-4 lg:px-6">
           <SectionHeading kicker="Nos valeurs" title="Ce qui guide chacune de nos décisions" />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" stagger={0.08}>
             {VALUES.map(({ icon: Icon, name, desc }) => (
-              <div key={name} className="card card-hover p-5">
+              <StaggerItem key={name} className="h-full">
+              <div className="card card-hover p-5 h-full">
                 <Icon size={22} className="text-cyan-glow" />
                 <h3 className="mt-3 font-display font-semibold text-white">{name}</h3>
                 <p className="mt-2 text-xs text-slate-400 leading-relaxed">{desc}</p>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
