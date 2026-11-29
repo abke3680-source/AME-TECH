@@ -128,6 +128,17 @@ Ensuite, tout se fait depuis l'interface : **Administration → Administrateurs*
 3. **Le site est publié sur `https://abke3680-source.github.io/AME-TECH/`** (project site). Pour publier sur `ametech25.github.io`, le site doit reposer dans un dépôt `ametech25/ametech25.github.io` (ou définir un CNAME côté DNS) — il suffit de mettre à jour `src/lib/site.ts` (`SITE_URL`) et les entrées statiques (`index.html`, `robots.txt`, `sitemap.xml`, `package.json` homepage) ; `SEO.tsx` lit `SITE_URL` automatiquement. La configuration actuelle (`base: './'` + HashRouter) fonctionne telle quelle sur n'importe quel chemin.
 4. SEO : `robots.txt`, `sitemap.xml`, canonical, Open Graph et JSON-LD sont en place. Pour un référencement multi-pages complet, utiliser un domaine dédié (GitHub Pages + `BrowserRouter`) ; avec `HashRouter`, seule la racine est pleinement indexée.
 
+## Déploiement sur LWS (hébergement mutualisé Apache)
+
+Le site est **statique** après build : tout le contenu à déposer chez LWS se trouve dans `dist/` (1,2 Mo). Le `.htaccess` adapté est versionné dans `public/.htaccess` et copié automatiquement dans `dist/.htaccess` à chaque build (compression Gzip, cache navigateur, HTTPS forcé, en-têtes de sécurité, SPA fallback, blocage des fichiers sensibles).
+
+1. `npm ci && npm run build`
+2. Via FTP/SFTP, déposer **le contenu de `dist/`** (pas le dossier `dist/` lui-même) à la racine web de l’hébergement LWS — généralement `www/` (ou `public_html/` / `htdocs/` selon l’offre) — au même niveau que `index.html`.
+3. Le fichier `.htaccess` doit être inclus dans l’upload (certains clients FTP masquent les fichiers commençant par un point — activer « afficher les fichiers cachés »).
+4. Certificat SSL : dans l’espace client LWS, activer Let’s Encrypt sur le domaine ; le `.htaccess` redirige alors automatiquement http→https.
+5. **Nom de domaine** : dès que le domaine définitif est connu, mettre à jour `SITE_URL` dans `src/lib/site.ts` + les entrées statiques (`index.html`, `public/robots.txt`, `public/sitemap.xml`, `homepage` dans `package.json`) puis rebuild — canonical/OG/sitemap/partage seront cohérents.
+6. En cas d’erreur 500 après upload : commenter la ligne fautive du `.htaccess` (chaque bloc est indépendant — voir les notes dans le fichier).
+
 ## Limites connues & informations à valider
 
 Conformément au cahier des charges (« ne publier que les coordonnées officiellement communiquées » et « informations institutionnelles validées par AME TECH ») :
