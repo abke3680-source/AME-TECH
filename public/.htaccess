@@ -1,0 +1,138 @@
+# =====================================================================
+# AME TECH — Configuration Apache (.htaccess) pour hébergement LWS
+# =====================================================================
+# À déposer à la racine web de votre hébergement LWS, au MÊME niveau que
+# index.html (généralement : www/ , htdocs/ ou public_html/ selon l'offre).
+#
+# Le site est une SPA (Vite + React + HashRouter) : toutes les routes
+# sont déjà dans le fragment (#/...), donc aucune réécriture n'est requise
+# pour le routage — la règle de secours ci-dessous n'est là que par
+# sécurité (et pour un futur passage à BrowserRouter).
+#
+# Chaque bloc est indépendant : en cas d'erreur 500 après un upload,
+# commentez la ligne fautive (# devant) — la configuration LWS varie
+# selon les offres (mutualisé, cPanel, Plesk).
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1) HTTPS obligatoire (LWS fournit un certificat Let's Encrypt gratuit)
+# ---------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Redirection http → https
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 2) Jeu de caractères par défaut
+# ---------------------------------------------------------------------
+AddDefaultCharset utf-8
+
+# ---------------------------------------------------------------------
+# 3) Pas d'index de répertoires (listing interdit)
+#    ⚠️ Si erreur 500 : commentez cette ligne (AllowOverride Options
+#    absent sur votre offre).
+# ---------------------------------------------------------------------
+Options -Indexes
+
+# ---------------------------------------------------------------------
+# 4) SPA — tout chemin inexistant renvoie vers index.html
+#    (fichiers réellement présents servis tels quels)
+# ---------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 5) Compression Gzip / Deflate (bande passante et mobile)
+# ---------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml \
+    text/javascript application/javascript application/json \
+    application/xml application/rss+xml application/atom+xml \
+    image/svg+xml font/ttf font/otf application/font-sfnt
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 6) Cache navigateur
+#    - /assets/* : noms fingerprintés par Vite → cache long immutable
+#    - images & favicon : 1 mois
+#    - index.html : jamais de cache (toujours la dernière version)
+# ---------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpg "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2|woff|ttf)$">
+    Header append Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|webp|avif|svg|ico)$">
+    Header append Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 7) En-têtes de sécurité
+# ---------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-XSS-Protection "0"
+  # ⚠️ HSTS — à n'activer que si HTTPS est DÉFINITIVEMENT activé et fonctionnel :
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 8) Types MIME modernes
+# ---------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+  AddType application/json .json
+  AddType image/svg+xml .svg
+</IfModule>
+
+# ---------------------------------------------------------------------
+# 9) Fichiers sensibles : ne jamais servir (défense en profondeur —
+#    dist/ ne contient ni .env ni .git, mais on bloque tout de même)
+# ---------------------------------------------------------------------
+RedirectMatch 404 /(^|/)\.git(/|$)
+RedirectMatch 404 /(^|/)\.env($|\.)
+RedirectMatch 404 \.(ini|log|sql|sh|bak|md)$
+
+# ---------------------------------------------------------------------
+# 10) Page 404 → coquille SPA
+# ---------------------------------------------------------------------
+ErrorDocument 404 /index.html
+
+# ---------------------------------------------------------------------
+# 11) (Optionnel, à tester) Content-Security-Policy
+#     Le site charge les polices Google Fonts et parle à Supabase.
+#     À activer seulement après un test complet du site + admin :
+# Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'self'; base-uri 'self'"
+# ---------------------------------------------------------------------
