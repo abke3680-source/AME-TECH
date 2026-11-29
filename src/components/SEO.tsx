@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { SITE_URL } from '../lib/site'
 
 interface SEOProps {
   title: string
@@ -6,7 +7,7 @@ interface SEOProps {
   path?: string
 }
 
-const BASE_URL = 'https://ametech25.github.io'
+const BASE_URL = SITE_URL
 
 function upsertMeta(selector: string, attrs: Record<string, string>) {
   let el = document.head.querySelector(selector) as HTMLMetaElement | null

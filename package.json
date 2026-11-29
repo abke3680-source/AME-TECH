@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Site web officiel d'AME TECH — Designing the Future of Technology (Côte d'Ivoire)",
   "type": "module",
-  "homepage": "https://ametech25.github.io/",
+  "homepage": "https://abke3680-source.github.io/AME-TECH/",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

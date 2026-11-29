@@ -10,7 +10,7 @@ insert into public.site_settings (key, value) values
 ('location', '"Abidjan, Côte d''Ivoire"'::jsonb),
 ('contact_email', '""'::jsonb),
 ('whatsapp_number', '""'::jsonb),
-('github_url', '"https://ametech25.github.io"'::jsonb),
+('github_url', '"https://abke3680-source.github.io/AME-TECH"'::jsonb),
 ('github_repo', '"https://github.com/abke3680-source/AME-TECH"'::jsonb),
 ('linkedin_url', '""'::jsonb),
 ('facebook_url', '""'::jsonb),

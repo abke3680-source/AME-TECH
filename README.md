@@ -63,7 +63,7 @@ Un projet Supabase réel (plan Free, région `eu-west-1`) est branché au site :
 - **Trigger** `handle_new_user` : création automatique du profil à l'inscription
 - **Bucket Storage public** `media` (upload réservé éditorial/super admin)
 - **Données initiales** : 8 catégories, 14 services, 6 formations, 3 projets, 3 articles evergreen, 2 événements, paramètres de site
-- **Auth** : confirmation e-mail désactivée (`mailer_autoconfirm`), rotation des refresh tokens, `site_url` = `https://ametech25.github.io`, URI de redirection autorisées (prod + localhost)
+- **Auth** : `site_url` et URI de redirection pointent vers le site en production (`https://abke3680-source.github.io/AME-TECH/`) — auto-confirmation e-mail active (les e-mails d’activation sont ignorés pour simplifier la création des comptes admin) ; rotation des refresh tokens active. Note : `mailer_autoconfirm` est activé en production alors que ce README le décrivait comme désactivé — à aligner avec la politique souhaitée
 
 Les fichiers SQL rejouables sont versionnés dans `supabase/migrations/0001_init.sql` et `supabase/seed*.sql`.
 
@@ -125,7 +125,7 @@ Ensuite, tout se fait depuis l'interface : **Administration → Administrateurs*
 
 1. Pousser sur `main` — le workflow `deploy.yml` build et publie automatiquement `dist/`.
 2. Repo → **Settings → Pages → Source : GitHub Actions**.
-3. Pour publier sur `ametech25.github.io`, le site doit reposer dans un dépôt `ametech25/ametech25.github.io` (ou définir le CNAME côté DNS) — la configuration actuelle (`base: './'` + HashRouter) fonctionne telle quelle sur n'importe quel chemin, projet ou organisation.
+3. **Le site est publié sur `https://abke3680-source.github.io/AME-TECH/`** (project site). Pour publier sur `ametech25.github.io`, le site doit reposer dans un dépôt `ametech25/ametech25.github.io` (ou définir un CNAME côté DNS) — il suffit de mettre à jour `src/lib/site.ts` (`SITE_URL`) et les entrées statiques (`index.html`, `robots.txt`, `sitemap.xml`, `package.json` homepage) ; `SEO.tsx` lit `SITE_URL` automatiquement. La configuration actuelle (`base: './'` + HashRouter) fonctionne telle quelle sur n'importe quel chemin.
 4. SEO : `robots.txt`, `sitemap.xml`, canonical, Open Graph et JSON-LD sont en place. Pour un référencement multi-pages complet, utiliser un domaine dédié (GitHub Pages + `BrowserRouter`) ; avec `HashRouter`, seule la racine est pleinement indexée.
 
 ## Limites connues & informations à valider

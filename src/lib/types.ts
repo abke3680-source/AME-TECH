@@ -111,7 +111,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   location: 'Abidjan, Côte d’Ivoire',
   contact_email: '',
   whatsapp_number: '',
-  github_url: 'https://ametech25.github.io',
+  github_url: 'https://abke3680-source.github.io/AME-TECH',
   github_repo: 'https://github.com/abke3680-source/AME-TECH',
   linkedin_url: '',
   facebook_url: '',

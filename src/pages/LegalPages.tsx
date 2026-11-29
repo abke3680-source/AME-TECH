@@ -37,7 +37,7 @@ export function MentionsLegales() {
       <ul>
         <li><strong>AME TECH</strong> — structure technologique</li>
         <li>Localisation : Abidjan, Côte d’Ivoire</li>
-        <li>Site : https://ametech25.github.io/</li>
+        <li>Site : https://abke3680-source.github.io/AME-TECH/</li>
         <li>E-mail : (communiqué officiellement par AME TECH — voir la page Contact)</li>
       </ul>
       <h2>Directeur de la publication</h2>

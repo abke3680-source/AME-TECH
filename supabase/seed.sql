@@ -144,7 +144,7 @@ insert into public.projects (title, slug, summary, description, domain, technolo
  'Développement web', array['React','TypeScript','Vite','Tailwind CSS','Framer Motion','Supabase','PostgreSQL'],
  'Construire une identité numérique professionnelle et administrable pour AME TECH.',
  'Site complet en production avec administration autonome, sans intervention d''un développeur pour les opérations courantes.',
- 'https://ametech25.github.io/', true, 'published'),
+ 'https://abke3680-source.github.io/AME-TECH/', true, 'published'),
 ('Programme de sensibilisation cybersécurité','sensibilisation-cyber-programme','Ateliers de sensibilisation aux risques numériques pour les entreprises et le grand public.',
  'Conception d''un programme de sensibilisation : kits d''ateliers (phishing, mots de passe, navigation sûre), support pour présentiel, matériel de mesure et retours d''expérience.',
  'Cybersécurité', array['ingénierie sociale','sécurité de l''information','pédagogie'],
