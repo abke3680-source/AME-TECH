@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-night-900 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(47, 123, 255, 0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(34, 211, 238, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(47, 123, 255, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #081426; }
+::-webkit-scrollbar-thumb { background: #1a3558; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #2f7bff; }
+
+@layer components {
+  .kicker {
+    @apply font-mono text-[11px] sm:text-xs uppercase tracking-[0.3em] text-cyan-glow/90 inline-flex items-center gap-3;
+  }
+  .section-title {
+    @apply font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.1] tracking-tight;
+  }
+  .card {
+    @apply rounded-2xl border border-cyan-glow/10 bg-gradient-to-br from-night-700/70 to-night-800/80 backdrop-blur-sm shadow-card transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:border-cyan-glow/30 hover:-translate-y-1 hover:shadow-glow;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-night-800/80 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-cyan-glow/50 focus:ring-2 focus:ring-cyan-glow/20;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-display font-semibold tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow/60 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn px-6 py-3 text-sm text-night-950 bg-gradient-to-r from-cyan-glow via-electric-400 to-electric-600 shadow-glow-sm hover:shadow-glow hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn px-6 py-3 text-sm text-cyan-glow border border-cyan-glow/30 bg-cyan-glow/5 hover:bg-cyan-glow/10 hover:border-cyan-glow/50;
+  }
+  .btn-danger {
+    @apply btn px-4 py-2 text-xs text-red-300 border border-red-400/30 bg-red-500/10 hover:bg-red-500/20;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cyan-glow/20 bg-cyan-glow/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-glow;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300;
+  }
+  .admin-nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:text-white hover:bg-white/5;
+  }
+  .admin-nav-link.active {
+    @apply text-cyan-glow bg-cyan-glow/10 border border-cyan-glow/20;
+  }
+  .table-th {
+    @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-white/10;
+  }
+  .table-td {
+    @apply px-4 py-3 text-sm text-slate-300 border-b border-white/5 align-middle;
+  }
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    tab-index: -1;
+    autocomplete: off;
+  }
+}
+
+.circuit-hero {
+  background-image:
+    linear-gradient(180deg, rgba(5, 13, 31, 0.55) 0%, rgba(5, 13, 31, 0.35) 40%, #050d1f 100%),
+    url('/images/circuit-background.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #ffffff 0%, #7dd3fc 45%, #2f7bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), transparent);
+}
+
+@keyframes marqueeX {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marqueeX 32s linear infinite;
+}
