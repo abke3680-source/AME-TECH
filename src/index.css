@@ -155,3 +155,21 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============ GSAP — héros "gsap.com-like" ============ */
+.hero-char { display: inline-block; will-change: transform; }
+.hero-line { will-change: transform; }
+.hero-accent .hero-char {
+  background: linear-gradient(110deg, #22d3ee 0%, #67e8f9 18%, #4f93ff 40%, #2f7bff 58%, #22d3ee 82%, #67e8f9 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-accent-pan 6s linear infinite;
+}
+@keyframes hero-accent-pan {
+  to { background-position: -220% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-accent .hero-char { animation: none; }
+}

@@ -27,7 +27,7 @@
 
 | Couche | Technologie |
 |---|---|
-| Frontend | React 18 · Vite 5 · TypeScript (strict) · Tailwind CSS 3 · Framer Motion |
+| Frontend | React 18 · Vite 5 · TypeScript (strict) · Tailwind CSS 3 · Framer Motion · GSAP (SplitText / ScrollTrigger) |
 | Backend | Supabase (PostgreSQL, Auth, Storage, RLS) |
 | Routage | react-router-dom v6 (`HashRouter` — compatible GitHub Pages) |
 | Hébergement | GitHub Pages (workflow `.github/workflows/deploy.yml`) |
