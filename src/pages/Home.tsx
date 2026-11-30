@@ -1,6 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+import { useGSAP } from '@gsap/react'
+
+gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
 import {
   ArrowRight, ShieldCheck, BrainCircuit, Database, Network, CodeXml, CalendarDays, MapPin,
   Sparkles, Handshake, ChevronRight, ChevronDown, Clock, Users, Zap,
@@ -30,6 +36,68 @@ export default function Home() {
   const [trainings, setTrainings] = useState<Training[]>([])
   const [events, setEvents] = useState<CommunityEvent[]>([])
   const [services, setServices] = useState<Service[]>([])
+  const heroRef = useRef<HTMLElement>(null)
+  const bannerRef = useRef<HTMLImageElement>(null)
+  const bannerSectionRef = useRef<HTMLElement>(null)
+
+  useGSAP(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    // === Timeline d'entrée « gsap.com » ===
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    tl.from('.hero-kicker', { y: 18, opacity: 0, duration: 0.5 })
+      .from('.hero-logo', { y: 30, opacity: 0, scale: 0.94, duration: 0.7 }, '-=0.22')
+
+    const splitTitle = new SplitText('.hero-title', {
+      type: 'lines,chars',
+      linesClass: 'hero-line',
+      charsClass: 'hero-char',
+      mask: 'chars',
+    })
+    tl.from(splitTitle.chars, {
+      yPercent: 115,
+      opacity: 0,
+      rotationZ: 5,
+      duration: 0.85,
+      ease: 'power4.out',
+      stagger: { each: 0.011, from: 'start' },
+    }, '-=0.38')
+
+    tl.from('.hero-sub', { y: 24, opacity: 0, duration: 0.65 }, '-=0.55')
+      .from('.hero-cta', { y: 20, opacity: 0, duration: 0.5, stagger: 0.12 }, '-=0.4')
+      .from('.hero-stat', { y: 12, opacity: 0, duration: 0.45, stagger: 0.07 }, '-=0.3')
+
+    // === Parallax scrub sur les circuits du héros ===
+    gsap.to('.circuit-float-a', {
+      yPercent: 16, ease: 'none',
+      scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: true },
+    })
+    gsap.to('.circuit-float-b', {
+      yPercent: -14, ease: 'none',
+      scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: true },
+    })
+
+    // === Reveal cinématique des cartes Expertises ===
+    gsap.from('.xp-card', {
+      y: 72, opacity: 0, rotation: -2.5, transformOrigin: '50% 100%',
+      duration: 0.85, ease: 'power3.out', stagger: 0.09,
+      scrollTrigger: { trigger: '#expertises', start: 'top 82%' },
+    })
+
+    // === Parallax scrub de la bannière Partenariats ===
+    if (bannerRef.current && bannerSectionRef.current) {
+      gsap.fromTo(bannerRef.current, { yPercent: -12 }, {
+        yPercent: 12, ease: 'none',
+        scrollTrigger: { trigger: bannerSectionRef.current, start: 'top bottom', end: 'bottom top', scrub: true },
+      })
+    }
+  }, [])
+
+  useEffect(() => {
+    const onLoad = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onLoad)
+    return () => window.removeEventListener('load', onLoad)
+  }, [])
 
   useEffect(() => {
     getArticles().then((a) => setArticles(a.slice(0, 3)))
@@ -55,27 +123,22 @@ export default function Home() {
       />
 
       {/* ============ HERO ============ */}
-      <section className="circuit-hero relative overflow-hidden">
+      <section ref={heroRef} className="circuit-hero relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-circuit bg-[size:34px_34px] opacity-60 pointer-events-none" />
         {/* Circuit SVG animé */}
-        <CircuitLines className="absolute right-[-120px] top-[-30px] h-[560px] w-[560px] opacity-70 pointer-events-none hidden md:block" />
-        <CircuitLines className="absolute left-[-140px] bottom-[-120px] h-[480px] w-[480px] opacity-40 pointer-events-none" />
+        <CircuitLines className="circuit-float-a absolute right-[-120px] top-[-30px] h-[560px] w-[560px] opacity-70 pointer-events-none hidden md:block" />
+        <CircuitLines className="circuit-float-b absolute left-[-140px] bottom-[-120px] h-[480px] w-[480px] opacity-40 pointer-events-none" />
 
         <div className="relative mx-auto max-w-7xl px-4 lg:px-6 pt-14 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             {/* Badge live */}
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="kicker"
-            >
+            <p className="kicker hero-kicker">
               <span className="relative flex h-2.5 w-2.5">
                 <motion.span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400" animate={{ scale: [1, 2.4], opacity: [0.8, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }} />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
               </span>
               <Sparkles size={13} /> Côte d’Ivoire · Innovation · Talents
-            </motion.p>
+            </p>
 
             {/* Logo avec halo pulsant */}
             <div className="relative inline-block mt-6">
@@ -85,64 +148,37 @@ export default function Home() {
                 animate={{ opacity: [0.35, 0.7, 0.35], scale: [0.96, 1.04, 0.96] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
               />
-              <motion.img
-                initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.65, delay: 0.12 }}
+              <img
                 src={`${import.meta.env.BASE_URL}images/ame-tech-logo.png`}
                 alt="Logo AME TECH — Designing the Future of Technology"
-                className="relative w-56 sm:w-72 lg:w-80 rounded-2xl border border-cyan-glow/25 shadow-glow object-cover"
+                className="hero-logo relative w-56 sm:w-72 lg:w-80 rounded-2xl border border-cyan-glow/25 shadow-glow object-cover"
               />
             </div>
 
-            <h1 className="mt-6 font-display font-bold text-4xl sm:text-5xl xl:text-6xl leading-[1.05] text-white tracking-tight">
-              <motion.span className="block" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.22 }}>
-                Designing the
-              </motion.span>
-              <motion.span
-                className="block text-gradient"
-                initial={{ opacity: 0, y: 24, backgroundPosition: '0% 50%' }}
-                animate={{ opacity: 1, y: 0, backgroundPosition: '100% 50%' }}
-                transition={{ duration: 0.8, delay: 0.32 }}
-              >
-                Future of Technology
-              </motion.span>
+            <h1 className="hero-title mt-6 font-display font-bold text-4xl sm:text-5xl xl:text-6xl leading-[1.05] text-white tracking-tight">
+              <span className="block">Designing the</span>
+              <span className="block hero-accent">Future of Technology</span>
             </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mt-5 text-lg text-slate-300 max-w-2xl leading-relaxed"
-            >
+            <p className="hero-sub mt-5 text-lg text-slate-300 max-w-2xl leading-relaxed">
               AME TECH accompagne entreprises, institutions et talents : <span className="text-white font-semibold">cybersécurité</span>, <span className="text-white font-semibold">intelligence artificielle</span>, <span className="text-white font-semibold">Big Data</span>, <span className="text-white font-semibold">réseaux</span> et <span className="text-white font-semibold">développement</span> — avec des services, des formations et une communauté tech en Côte d’Ivoire.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.5 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
-            >
-              <Link to="/services" className="btn-primary">Découvrir nos services <ArrowRight size={17} /></Link>
-              <Link to="/communaute" className="btn-ghost">Rejoindre AME TECH</Link>
-            </motion.div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link to="/services" className="btn-primary hero-cta">Découvrir nos services <ArrowRight size={17} /></Link>
+              <Link to="/communaute" className="btn-ghost hero-cta">Rejoindre AME TECH</Link>
+            </div>
 
             {/* Compteurs animés */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.62, duration: 0.6 }}
-              className="mt-10 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-400"
-            >
-              <span><AnimatedNumber value={5} className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">domaines</span></span>
+            <div className="mt-10 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-400">
+              <span className="hero-stat"><AnimatedNumber value={5} className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">domaines</span></span>
               <span className="hidden sm:inline text-slate-700">|</span>
-              <span><AnimatedNumber value={services.length || 14} suffix="+" className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">services</span></span>
+              <span className="hero-stat"><AnimatedNumber value={services.length || 14} suffix="+" className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">services</span></span>
               <span className="hidden sm:inline text-slate-700">|</span>
-              <span><AnimatedNumber value={trainings.length || 6} className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">formations</span></span>
+              <span className="hero-stat"><AnimatedNumber value={trainings.length || 6} className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">formations</span></span>
               <span className="hidden sm:inline text-slate-700">|</span>
-              <span><AnimatedNumber value={100} suffix="%" className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">responsive</span></span>
-            </motion.div>
+              <span className="hero-stat"><AnimatedNumber value={100} suffix="%" className="text-white text-lg font-display font-bold" /> <span className="uppercase tracking-wider">responsive</span></span>
+            </div>
           </div>
 
           {/* Panneau terminal animé */}
@@ -234,18 +270,18 @@ export default function Home() {
             title="Cinq domaines, une seule ambition : votre réussite numérique"
             sub="Chaque expertise dispose de pages dédiées, de prestations concrètes et d’un accompagnement de bout en bout."
           />
-          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4" stagger={0.09}>
+          <div id="expertises" className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {DOMAIN_ICONS.map(({ to, icon: Icon, name, desc, color }) => (
-              <StaggerItem key={to} className="h-full">
-                <Link to={to} className="card card-hover p-5 flex flex-col h-full group">
+              <div key={to} className="h-full">
+                <Link to={to} className="xp-card card card-hover p-5 flex flex-col h-full group">
                   <motion.span whileHover={{ rotate: -6, scale: 1.12 }} transition={{ type: 'spring', stiffness: 300, damping: 16 }} className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${color}`}><Icon size={24} /></motion.span>
                   <h3 className="mt-4 font-display font-semibold text-white leading-snug group-hover:text-cyan-glow transition">{name}</h3>
                   <p className="mt-2 text-xs text-slate-400 leading-relaxed flex-1">{desc}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-glow">Explorer <ChevronRight size={13} className="group-hover:translate-x-1.5 transition-transform" /></span>
                 </Link>
-              </StaggerItem>
+              </div>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
@@ -327,8 +363,8 @@ export default function Home() {
       </section>
 
       {/* ============ APPEL À PARTENARIAT ============ */}
-      <section className="relative py-16 lg:py-24 overflow-hidden">
-        <img src={`${import.meta.env.BASE_URL}images/ame-tech-banner.jpg`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center opacity-25 scale-105 animate-pulse-slow" />
+      <section ref={bannerSectionRef} className="relative py-16 lg:py-24 overflow-hidden">
+        <img ref={bannerRef} src={`${import.meta.env.BASE_URL}images/ame-tech-banner.jpg`} alt="" aria-hidden="true" className="absolute inset-0 h-[130%] w-full object-cover object-center opacity-25 scale-105" />
         <div className="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/70 to-night-950/30" />
         <div className="relative mx-auto max-w-7xl px-4 lg:px-6">
           <div className="max-w-2xl">
